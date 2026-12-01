@@ -243,6 +243,11 @@ section{padding:96px 0}
 .final .btn{background:#fff;color:var(--accent);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
 .final .tk{position:absolute;font-family:var(--f-display);font-size:120px;opacity:.07;white-space:nowrap;left:50%;transform:translateX(-50%);top:-10px;pointer-events:none}
 
+/* movie */
+.movie{padding:56px 0;background:var(--bg)}
+.movie video{display:block;width:100%;max-width:960px;max-height:80vh;margin:0 auto;border-radius:20px;background:#000;box-shadow:0 1px 0 var(--line),0 24px 48px -30px rgba(30,20,60,.4)}
+@media (max-width:560px){.movie{padding:32px 0}.movie video{border-radius:14px}}
+
 footer{background:var(--ink);color:#8F8BA8;padding:32px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -304,6 +309,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
 </header>
+
+<!-- MOVIE -->
+<section class="movie" aria-label="紹介動画">
+  <div class="wrap">
+    <video src="movie.mp4" autoplay muted loop playsinline controls preload="auto"></video>
+  </div>
+</section>
 
 <!-- PAIN -->
 <section class="pain">
