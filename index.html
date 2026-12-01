@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ライブチケット手帳 ─ 応募から当日、思い出まで1冊で</title>
+<meta name="description" content="応募締切・当落発表・支払締切をもう見逃さない。告知文を貼るだけでAIが入力、持ち物・遠征・費用・セトリまでまとめて残せるライブ好きのための手帳。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/*
+  ★ 配布リンクの差し替え
+  下の APP_URL（ページ末尾の <script>）に、配布版ライブチケット手帳のURLを入れてください。
+  空のままだと「はじめかた」セクションへスクロールするボタンになります。
+*/
+:root{
+  --bg:#F1F0F6; --surface:#fff; --ink:#1C1A2B; --muted:#6A6780; --line:#DAD8E5;
+  --accent:#C2185B; --accent-soft:#F9E3EC;
+  --c-start:#2F64D0; --c-end:#D12F3A; --c-result:#B98900; --c-pay:#DB6A12; --c-live:#7438CC; --c-fes:#0F8A6A;
+  --c-work:#5E6678; --c-plan:#1C84A3; --c-life:#A0661F;
+  --f-display:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font-weight:700;font-size:16px;text-decoration:none;background:var(--accent);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 24px -12px var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none;opacity:.85}
+.eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h2.ttl{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:8px 0 16px;letter-spacing:.01em}
+.lead{color:var(--muted);max-width:40em;margin:0}
+section{padding:96px 0}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--f-display);font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:#FF5C9A;border:1px solid #FF5C9A;border-radius:4px;padding:1px 6px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;opacity:.75}.nav ul a:hover{opacity:1}
+.nav .btn{padding:8px 16px;font-size:14px;box-shadow:none}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--ink);color:#EEEDF6;padding:72px 0 120px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 10%,rgba(194,24,91,.35),transparent 70%),
+  radial-gradient(500px 360px at 10% 100%,rgba(116,56,204,.3),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,6vw,60px);line-height:1.22;margin:14px 0 22px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#FF5C9A}
+.hero p.sub{color:#B9B6CE;font-size:17px;margin:0 0 32px;max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .note{margin-top:18px;font-size:13px;color:#8F8BA8}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero{padding-bottom:88px}}
+
+/* phone mock */
+.phone{width:min(360px,100%);margin:0 auto;background:#14121D;border-radius:36px;padding:14px;box-shadow:0 0 0 1px #353149,0 40px 80px -30px rgba(0,0,0,.8);transform:rotate(2deg)}
+.screen{background:var(--bg);color:var(--ink);border-radius:26px;padding:18px 14px 16px;display:flex;flex-direction:column;gap:12px;font-size:13px;line-height:1.5}
+.screen .apph{display:flex;justify-content:space-between;align-items:flex-end}
+.screen .apph small{font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+.screen .apph b{font-family:var(--f-display);font-weight:400;font-size:18px;display:block}
+.screen .apph span{background:var(--accent);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+
+/* ticket stub (shared) */
+.stub{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);background:var(--surface);border-radius:14px;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(30,20,60,.35)}
+.stub::before,.stub::after{content:"";position:absolute;left:75px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.stub::before{top:-9px}.stub::after{bottom:-9px}
+.stub .date{border-right:2px dashed var(--line);padding:14px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.stub .date .m{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.stub .date .d{font-family:var(--f-display);font-size:28px;line-height:1.05}
+.stub .date .w{font-size:11px;color:var(--muted)}
+.stub .body{padding:12px 14px;min-width:0}
+.stub.dark{background:var(--ink);color:#EEEDF6}
+.stub.dark .date{border-right-color:rgba(255,255,255,.25)}
+.stub.dark .date .m,.stub.dark .date .w{color:#A3A0BA}
+.stub .ey{font-size:10px;letter-spacing:.14em;color:#FF5C9A;font-weight:700}
+.stub .art{font-family:var(--f-display);font-size:18px;line-height:1.25}
+.stub .meta{font-size:11px;color:#A3A0BA}
+.stub .cnt{font-family:var(--f-mono);font-weight:700;font-size:12px;margin-top:4px}
+.stub .cnt b{font-size:22px;color:#FF5C9A}
+.stub .seat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stub .seat span{font-family:var(--f-mono);font-size:10px;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:0 6px}
+
+/* to-do rows */
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.todo li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--surface);border-radius:10px;padding:8px 12px;border-left:4px solid var(--sc)}
+.todo .tg{font-size:11px;font-weight:700;color:var(--sc);white-space:nowrap}
+.todo .wt{min-width:0;font-size:12px}
+.todo .wt small{display:block;color:var(--muted);font-size:10px}
+.todo .lf{font-family:var(--f-mono);font-weight:700;font-size:12px;color:var(--sc);white-space:nowrap}
+.todo li.urgent{background:#FDE8EA}
+.h2s{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin:0 0 -4px}
+
+/* ---------- Pain ---------- */
+.pain{background:var(--surface)}
+.pain .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pain .card{border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.pain .card .q{font-family:var(--f-display);font-size:19px;line-height:1.45;margin:0 0 10px}
+.pain .card p{margin:0;color:var(--muted);font-size:14px}
+.pain .card .no{font-family:var(--f-mono);font-size:12px;color:var(--accent);font-weight:700}
+.pain .answer{margin-top:40px;text-align:center;font-family:var(--f-display);font-size:clamp(20px,3vw,28px)}
+.pain .answer em{font-style:normal;color:var(--accent)}
+@media (max-width:820px){.pain .grid{grid-template-columns:1fr}}
+
+/* ---------- Timeline ---------- */
+.flow{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.flow::before{content:"";position:absolute;top:26px;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.flow li{text-align:center;position:relative;padding:0 8px}
+.flow .dot{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--surface);border:3px solid var(--sc);font-size:22px;position:relative}
+.flow b{display:block;font-size:16px}
+.flow small{color:var(--muted);font-size:13px;line-height:1.6;display:block;margin-top:4px}
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr;gap:18px}
+  .flow::before{left:26px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 8px,transparent 8px 14px)}
+  .flow li{display:grid;grid-template-columns:54px 1fr;gap:16px;text-align:left;align-items:center;padding:0}
+  .flow .dot{margin:0}
+}
+.status{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.status span{font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.status span.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ---------- Feature rows ---------- */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.rev .txt{order:2}
+.feat h3{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,3.2vw,30px);line-height:1.35;margin:8px 0 14px}
+.feat p{color:var(--muted);margin:0 0 16px}
+.feat ul.pts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.feat ul.pts li{padding-left:24px;position:relative;font-size:15px}
+.feat ul.pts li::before{content:"";position:absolute;left:4px;top:.65em;width:10px;height:10px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.feat .vis{background:var(--surface);border-radius:20px;padding:22px;box-shadow:0 1px 0 var(--line),0 24px 48px -30px rgba(30,20,60,.4);font-size:13px}
+@media (max-width:880px){.feat{grid-template-columns:1fr;gap:28px}.feat.rev .txt{order:0}}
+
+/* AI mock */
+.paste{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--muted);line-height:1.6}
+.arrow{text-align:center;font-weight:700;color:var(--accent);margin:10px 0;font-size:13px}
+.props{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.props dt,.props .k{color:var(--muted)}
+.props .v{font-weight:700}
+.props .v.mono{font-family:var(--f-mono)}
+.mic{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:12px;color:var(--muted)}
+.mic b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft)}
+
+/* calendar mock */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px}
+.cal .h{text-align:center;color:var(--muted);font-weight:700;padding-bottom:4px}
+.cal .c{aspect-ratio:1/1.05;border-radius:8px;background:var(--bg);padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cal .c .n{font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.cal .c.o{opacity:.35}
+.cal .c i{font-style:normal;display:block;border-radius:3px;font-size:9px;padding:0 3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--sc)}
+.cal .c.today{outline:2px solid var(--accent)}
+.stamps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.stamps span{font-size:11px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--sc);color:var(--sc)}
+.gnote{margin-top:12px;font-size:12px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.gnote b{color:#1A73E8}
+
+/* pack mock */
+.pack{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pack li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:13px}
+.pack li::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:none}
+.pack li.d{color:var(--muted);text-decoration:line-through}
+.pack li.d::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.pbar{height:6px;border-radius:9px;background:var(--bg);overflow:hidden;margin:4px 0 12px}
+.pbar i{display:block;height:100%;width:64%;background:var(--accent)}
+.trip{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:12px}
+.trip .v{color:var(--muted)}
+
+/* memory mock */
+.stars{color:#E8B33A;letter-spacing:2px;font-size:16px}
+.setl{margin:8px 0 0;padding-left:28px;font-size:13px;columns:2;column-gap:24px}
+.setl li::marker{font-family:var(--f-mono);color:var(--muted);font-size:11px}
+.setl .en{list-style:none;margin-left:-28px;font-family:var(--f-mono);font-size:10px;color:var(--accent);font-weight:700;letter-spacing:.1em}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.photos span{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,var(--a),var(--b))}
+.recap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.recap div{background:var(--ink);color:#fff;border-radius:10px;padding:10px;text-align:center}
+.recap b{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;color:#FF5C9A;line-height:1.2}
+.recap small{font-size:10px;color:#A3A0BA}
+
+/* money mock */
+.hbars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.hbars li{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;font-size:12px}
+.hbars .tr{height:10px;background:var(--bg);border-radius:9px;overflow:hidden}
+.hbars .tr i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.hbars .amt{font-family:var(--f-mono);font-weight:700;font-size:12px}
+.mtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.mtotal b{font-family:var(--f-mono);font-size:26px}
+.mcols{display:flex;align-items:flex-end;gap:5px;height:80px;margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}
+.mcols span{flex:1;background:var(--accent);border-radius:3px 3px 0 0;opacity:.85}
+.mcols span.f{background:repeating-linear-gradient(45deg,var(--accent) 0 3px,transparent 3px 6px);opacity:.6}
+
+/* ---------- More features grid ---------- */
+.more{background:var(--ink);color:#EEEDF6}
+.more .lead{color:#A3A0BA}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.mgrid div{border:1px solid #353149;border-radius:16px;padding:22px;background:rgba(255,255,255,.02)}
+.mgrid .ic{font-size:24px}
+.mgrid b{display:block;font-size:16px;margin:8px 0 4px}
+.mgrid p{margin:0;font-size:14px;color:#A3A0BA;line-height:1.7}
+@media (max-width:880px){.mgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.mgrid{grid-template-columns:1fr}}
+
+/* skins */
+.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.skin{border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.skin .sw{height:84px;background:var(--s0);position:relative;display:flex;align-items:flex-end;padding:10px;gap:6px}
+.skin .sw i{width:22px;height:22px;border-radius:50%;background:var(--s1)}
+.skin .sw i+i{background:var(--s2)}
+.skin .sw::after{content:"LIVE";position:absolute;top:10px;right:12px;font-family:var(--f-display);font-size:18px;color:var(--s1)}
+.skin b{display:block;padding:10px 12px;font-size:14px}
+@media (max-width:720px){.skins{grid-template-columns:repeat(2,1fr)}}
+
+/* steps */
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{background:var(--surface);border-radius:16px;padding:26px 22px;counter-increment:s;position:relative}
+.steps li::before{content:"STEP " counter(s);font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.14em}
+.steps b{display:block;font-size:18px;margin:6px 0 6px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px;margin:40px auto 0}
+.faq details{background:var(--surface);border-radius:14px;margin-bottom:10px;padding:0 22px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+/* final cta */
+.final{background:var(--accent);color:#fff;text-align:center;padding:96px 0;position:relative;overflow:hidden}
+.final h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,46px);line-height:1.3;margin:0 0 16px}
+.final p{opacity:.85;margin:0 0 32px}
+.final .btn{background:#fff;color:var(--accent);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.final .tk{position:absolute;font-family:var(--f-display);font-size:120px;opacity:.07;white-space:nowrap;left:50%;transform:translateX(-50%);top:-10px;pointer-events:none}
+
+footer{background:var(--ink);color:#8F8BA8;padding:32px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn{transition:none}}
+.center{text-align:center}.center .lead{margin:0 auto}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="メイン">
+  <div class="wrap">
+    <a class="logo" href="#top">ライブチケット手帳 <i>LIVE TICKET BOOK</i></a>
+    <ul>
+      <li><a href="#flow">しくみ</a></li>
+      <li><a href="#features">できること</a></li>
+      <li><a href="#start">はじめかた</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ul>
+    <a class="btn js-app" href="#start">無料で使う</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For live lovers</span>
+      <h1>応募から当日、<br>思い出まで。<br><em>ライブの全部を<br>1冊の手帳に。</em></h1>
+      <p class="sub">応募締切・当落発表・支払締切を「次にやること」でお知らせ。告知文を貼るだけでAIが入力して、持ち物も遠征も、セトリも費用も、ぜんぶここに残せます。</p>
+      <div class="ctas">
+        <a class="btn js-app" href="#start">🎫 手帳をひらく</a>
+        <a class="btn ghost" href="#features">できることを見る</a>
+      </div>
+      <p class="note">無料・claude.ai にサインインするだけ。データはあなた専用の場所に保存されます。</p>
+    </div>
+
+    <div class="phone" aria-label="アプリ画面のイメージ" role="img">
+      <div class="screen" aria-hidden="true">
+        <div class="apph"><div><small>LIVE TICKET BOOK</small><b>ライブチケット手帳</b></div><span>＋ 公演を追加</span></div>
+        <div class="stub dark">
+          <div class="date"><span class="m">DEC</span><span class="d">20</span><span class="w">土</span></div>
+          <div class="body">
+            <div class="ey">NEXT LIVE</div>
+            <div class="art">ミッドナイト・パレード</div>
+            <div class="meta">WINTER TOUR 2026 ・ 横浜アリーナ</div>
+            <div class="cnt">あと <b>19</b> 日</div>
+            <div class="seat"><span>アリーナ A3</span><span>12列 34番</span></div>
+          </div>
+        </div>
+        <p class="h2s">次にやること</p>
+        <ul class="todo">
+          <li class="urgent" style="--sc:var(--c-pay)"><span class="tg">支払締切</span><span class="wt">ミッドナイト・パレード<small>コンビニ払い</small></span><span class="lf">明日</span></li>
+          <li style="--sc:var(--c-result)"><span class="tg">当落発表</span><span class="wt">ソラノハコ FES 2027<small>FC先行</small></span><span class="lf">あと3日</span></li>
+          <li style="--sc:var(--c-end)"><span class="tg">応募締切</span><span class="wt">ネオンテール 単独公演<small>オフィシャル先行</small></span><span class="lf">あと6日</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap">
+    <span class="eyebrow">Sound familiar?</span>
+    <h2 class="ttl">こんなこと、ありませんか？</h2>
+    <div class="grid">
+      <div class="card reveal"><span class="no">01</span><p class="q">気づいたら<br>支払締切が過ぎていた</p><p>当選メールに安心して、支払いを忘れて流れてしまった…。</p></div>
+      <div class="card reveal"><span class="no">02</span><p class="q">先行がいくつもあって<br>どれに応募したか分からない</p><p>FC先行、オフィシャル先行、プレイガイド。締切も当落日もバラバラ。</p></div>
+      <div class="card reveal"><span class="no">03</span><p class="q">あの日のセトリも感想も<br>もう思い出せない</p><p>メモアプリ、写真フォルダ、SNS。記録がいろんな場所に散らばっている。</p></div>
+    </div>
+    <p class="answer reveal">ライブチケット手帳なら、<em>ぜんぶ1か所</em>で片づきます。</p>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap center">
+    <span class="eyebrow">How it works</span>
+    <h2 class="ttl">チケットの「5つの日付」を、<br>ひとつのチケットで追いかける</h2>
+    <p class="lead">公演ごとに日程を入れておけば、いま何をすべきかを手帳が教えてくれます。締切が近いものほど上に、色つきで。</p>
+    <ol class="flow">
+      <li class="reveal" style="--sc:var(--c-start)"><span class="dot">📝</span><div><b>応募開始</b><small>受付が始まったらお知らせ</small></div></li>
+      <li class="reveal" style="--sc:var(--c-end)"><span class="dot">⏰</span><div><b>応募締切</b><small>まだ応募していない公演を警告</small></div></li>
+      <li class="reveal" style="--sc:var(--c-result)"><span class="dot">🎲</span><div><b>当落発表</b><small>当選・落選をワンタップで記録</small></div></li>
+      <li class="reveal" style="--sc:var(--c-pay)"><span class="dot">💳</span><div><b>支払締切</b><small>払い忘れをいちばん目立たせる</small></div></li>
+      <li class="reveal" style="--sc:var(--c-live)"><span class="dot">🎤</span><div><b>ライブ当日</b><small>カウントダウンと持ち物チェック</small></div></li>
+    </ol>
+    <div class="status reveal" aria-label="チケットの状態">
+      <span>未応募</span><span>応募済</span><span class="on">当選</span><span>支払済</span><span>落選</span><span>見送り</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background:var(--surface);padding-bottom:40px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Features</span>
+      <h2 class="ttl">ライブ好きの「めんどう」を<br>ぜんぶ引き受けます</h2>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0;background:var(--surface)">
+  <div class="wrap">
+
+    <!-- AI -->
+    <div class="feat">
+      <div class="txt reveal">
+        <span class="eyebrow">AI auto input</span>
+        <h3>告知文を貼るだけ。<br>AIが日程を読み取って入力</h3>
+        <p>公式サイトの告知や当選メールの文章、スクショをそのまま渡すと、アーティスト名・会場・各締切をAIが読み取って空欄を埋めます。反映する前に必ず確認できるので安心です。</p>
+        <ul class="pts">
+          <li>「ひとことで記録」：<b>「12/22 当選、支払いは11/20まで」</b>と打つだけ</li>
+          <li>🎤 声でも入力できる</li>
+          <li>スクショ画像からも読み取り</li>
+        </ul>
+      </div>
+      <div class="vis reveal" aria-hidden="true">
+        <div class="paste">【FC先行受付のお知らせ】<br>ミッドナイト・パレード WINTER TOUR 2026<br>12月20日(土) 横浜アリーナ 開場16:00／開演17:00<br>受付期間：11/1(土)12:00〜11/9(日)23:59<br>当落発表：11/14(金)　入金締切：11/18(火)</div>
+        <div class="arrow">✦ AIで読み取って入力 ↓</div>
+        <div class="props">
+          <span class="k">アーティスト</span><span class="v">ミッドナイト・パレード</span>
+          <span class="k">会場</span><span class="v">横浜アリーナ（神奈川）</span>
+          <span class="k">受付の種類</span><span class="v">FC先行</span>
+          <span class="k">応募締切</span><span class="v mono">11/09 23:59</span>
+          <span class="k">当落発表</span><span class="v mono">11/14</span>
+          <span class="k">支払締切</span><span class="v mono">11/18</span>
+          <span class="k">公演日</span><span class="v mono">12/20 17:00</span>
+        </div>
+        <span class="mic"><b>🎤</b>話すだけでも記録できます</span>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="feat rev">
+      <div class="txt reveal">
+        <span class="eyebrow">Calendar</span>
+        <h3>仕事も予定も、<br>ライブと同じカレンダーで</h3>
+        <p>締切とライブが月のカレンダーに並びます。「仕事」「予定」「生活」のスタンプをタップかドラッグで置けば、シフトや遠征の前後の予定もひと目で見渡せます。</p>
+        <ul class="pts">
+          <li>ワンマン／フェス・対バンで絞り込み</li>
+          <li>📅 Googleカレンダーへワンタップで追加</li>
+          <li>Googleカレンダーの予定を重ねて表示</li>
+        </ul>
+      </div>
+      <div class="vis reveal" aria-hidden="true">
+        <div class="stamps"><span style="--sc:var(--c-work)">💼 早番</span><span style="--sc:var(--c-work)">🌙 遅番</span><span style="--sc:var(--c-plan)">🍽 ごはん</span><span style="--sc:var(--c-life)">🏥 通院</span></div>
+        <div class="cal">
+          <span class="h">日</span><span class="h">月</span><span class="h">火</span><span class="h">水</span><span class="h">木</span><span class="h">金</span><span class="h">土</span>
+          <div class="c o"><span class="n">30</span></div>
+          <div class="c"><span class="n">1</span><i style="--sc:var(--c-work)">早番</i></div>
+          <div class="c today"><span class="n">2</span><i style="--sc:var(--c-pay)">支払</i></div>
+          <div class="c"><span class="n">3</span><i style="--sc:var(--c-work)">遅番</i></div>
+          <div class="c"><span class="n">4</span></div>
+          <div class="c"><span class="n">5</span><i style="--sc:var(--c-result)">当落</i></div>
+          <div class="c"><span class="n">6</span><i style="--sc:var(--c-fes)">FES</i><i style="--sc:var(--c-fes)">1日目</i></div>
+          <div class="c"><span class="n">7</span><i style="--sc:var(--c-fes)">FES</i></div>
+          <div class="c"><span class="n">8</span><i style="--sc:var(--c-end)">締切</i></div>
+          <div class="c"><span class="n">9</span><i style="--sc:var(--c-work)">早番</i></div>
+          <div class="c"><span class="n">10</span></div>
+          <div class="c"><span class="n">11</span><i style="--sc:var(--c-plan)">ごはん</i></div>
+          <div class="c"><span class="n">12</span><i style="--sc:var(--c-life)">通院</i></div>
+          <div class="c"><span class="n">13</span><i style="--sc:var(--c-start)">受付</i></div>
+          <div class="c"><span class="n">14</span></div>
+          <div class="c"><span class="n">15</span><i style="--sc:var(--c-work)">遅番</i></div>
+          <div class="c"><span class="n">16</span></div>
+          <div class="c"><span class="n">17</span></div>
+          <div class="c"><span class="n">18</span><i style="--sc:var(--c-work)">早番</i></div>
+          <div class="c"><span class="n">19</span></div>
+          <div class="c"><span class="n">20</span><i style="--sc:var(--c-live)">LIVE</i></div>
+        </div>
+        <div class="gnote"><b>📅</b>ボタンひとつで Googleカレンダーへ送れます</div>
+      </div>
+    </div>
+
+    <!-- Pack & trip -->
+    <div class="feat">
+      <div class="txt reveal">
+        <span class="eyebrow">Packing &amp; trips</span>
+        <h3>忘れ物ゼロ。<br>遠征の情報もチケットに</h3>
+        <p>ライブが近づくと「持ち物チェック」がお知らせに出てきます。よく使うリストは「いつもの持ち物」として保存。新幹線・ホテル・集合場所は遠征メモにまとめて、当日はこれだけ見ればOK。</p>
+        <ul class="pts">
+          <li>チェックはタップした瞬間に保存</li>
+          <li>行き・帰り・宿泊・集合・メモの5項目</li>
+          <li>🗾 遠征マップで、行った都道府県が色づく</li>
+        </ul>
+      </div>
+      <div class="vis reveal" aria-hidden="true">
+        <b style="font-family:var(--f-display);font-weight:400;font-size:18px">🎒 持ち物チェック</b>
+        <div class="pbar"><i></i></div>
+        <ul class="pack">
+          <li class="d">チケット（電子チケットのアプリ）</li>
+          <li class="d">身分証明書</li>
+          <li class="d">モバイルバッテリー・充電ケーブル</li>
+          <li class="d">ペンライト・うちわ</li>
+          <li>ツアーTシャツ・タオル</li>
+          <li>イヤープラグ</li>
+        </ul>
+        <div class="trip">
+          <span>🚄 行き</span><span class="v">のぞみ 東京9:00→新大阪11:30 7号車12A</span>
+          <span>🏨 宿泊</span><span class="v">なんばのホテル IN 15:00</span>
+          <span>📍 集合</span><span class="v">14:00 会場前の物販列</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memories -->
+    <div class="feat rev">
+      <div class="txt reveal">
+        <span class="eyebrow">Memories</span>
+        <h3>ライブが終わったら、<br>熱いうちに思い出を</h3>
+        <p>公演の翌日、手帳が「記録しませんか？」と声をかけます。満足度の星、感想、セットリスト、一緒に行った人、写真。年末には1年分のまとめを画像で保存して、シェアもできます。</p>
+        <ul class="pts">
+          <li>セトリは貼り付けるだけで自動で番号付け</li>
+          <li>「EN」「アンコール」の行で自動で区切り</li>
+          <li>📊 年間まとめを画像で保存</li>
+        </ul>
+      </div>
+      <div class="vis reveal" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:15px">ミッドナイト・パレード <span class="mono" style="color:var(--muted);font-weight:500;font-size:12px">12/20</span></b><span class="stars">★★★★★</span></div>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13px">2曲目のイントロで鳥肌。アリーナ12列からの景色、一生忘れない。</p>
+        <ol class="setl">
+          <li>オープニング・ナイト</li><li>夜明けのシグナル</li><li>ガラスの街</li><li>ミラーボール</li><li>星を数えて</li><li>パレードは続く</li>
+          <li class="en">EN</li><li>またね、ここで</li>
+        </ol>
+        <div class="photos"><span style="--a:#7438CC;--b:#C2185B"></span><span style="--a:#1C1A2B;--b:#2F64D0"></span><span style="--a:#E8B33A;--b:#C2185B"></span><span style="--a:#0F8A6A;--b:#1C84A3"></span></div>
+        <div class="recap"><div><b>14</b><small>本参戦</small></div><div><b>6</b><small>都道府県</small></div><div><b>4.6</b><small>平均満足度</small></div></div>
+      </div>
+    </div>
+
+    <!-- Money -->
+    <div class="feat">
+      <div class="txt reveal">
+        <span class="eyebrow">Money</span>
+        <h3>今年、ライブにいくら<br>使ったか分かる</h3>
+        <p>チケット代・手数料・交通費・宿泊費・グッズ・飲食。公演ごとに入れておけば、費目別・月別のグラフで1年の出費が見えてきます。これから払う予定の金額も入れられます。</p>
+        <ul class="pts">
+          <li>7つの費目で、数字を入れるだけ</li>
+          <li>まだ費用を入れていない公演も一覧に</li>
+        </ul>
+      </div>
+      <div class="vis reveal" aria-hidden="true">
+        <div class="mtotal"><span style="color:var(--muted);font-size:13px">2026年のライブ費用</span><b>¥248,600</b></div>
+        <ul class="hbars">
+          <li><span>🎫 チケット代</span><span class="tr"><i style="width:100%"></i></span><span class="amt">¥118,000</span></li>
+          <li><span>🚄 交通費</span><span class="tr"><i style="width:47%"></i></span><span class="amt">¥55,400</span></li>
+          <li><span>🛍 グッズ</span><span class="tr"><i style="width:31%"></i></span><span class="amt">¥36,500</span></li>
+          <li><span>🏨 宿泊費</span><span class="tr"><i style="width:23%"></i></span><span class="amt">¥27,200</span></li>
+          <li><span>🧾 手数料</span><span class="tr"><i style="width:10%"></i></span><span class="amt">¥11,500</span></li>
+        </ul>
+        <div class="mcols"><span style="height:30%"></span><span style="height:12%"></span><span style="height:45%"></span><span style="height:20%"></span><span style="height:64%"></span><span style="height:8%"></span><span style="height:52%"></span><span style="height:100%"></span><span style="height:26%"></span><span style="height:38%"></span><span style="height:58%"></span><span class="f" style="height:70%"></span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="more">
+  <div class="wrap">
+    <span class="eyebrow">And more</span>
+    <h2 class="ttl">ほかにも、こんなことが</h2>
+    <p class="lead">細かいところまで、ライブに行く人の目線でつくっています。</p>
+    <div class="mgrid">
+      <div class="reveal"><span class="ic">🎫</span><b>入場画面</b><p>座席・整理番号・ゲートをチケット風に大きく表示。画像で保存もできます。</p></div>
+      <div class="reveal"><span class="ic">🖼</span><b>チケットの背景写真</b><p>推しの写真をチケットの背景に。同じアーティストの公演にまとめて設定できます。</p></div>
+      <div class="reveal"><span class="ic">🎪</span><b>フェス・対バン対応</b><p>複数日開催や、お目当ての出演者をタグで登録。読みがなで候補が出ます。</p></div>
+      <div class="reveal"><span class="ic">📊</span><b>ホームのまとめ</b><p>今週の予定と、当選数・参戦数などの数字をひと目で。</p></div>
+      <div class="reveal"><span class="ic">↩️</span><b>元に戻す</b><p>間違えて状態を変えても、すぐに「元に戻す」で取り消せます。</p></div>
+      <div class="reveal"><span class="ic">📱</span><b>スマホでもパソコンでも</b><p>同じアカウントならどこからでも同じ手帳。ホーム画面にアイコンも置けます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKINS -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Themes</span>
+    <h2 class="ttl">推し色に、着せ替え</h2>
+    <p class="lead">7つのテーマと、好きな色を選べる「推し色」。ライトとダークも自動で切り替わります。</p>
+    <div class="skins">
+      <div class="skin reveal" style="--s0:#1C1A2B;--s1:#C2185B;--s2:#7438CC"><div class="sw"><i></i><i></i></div><b>ナイト</b></div>
+      <div class="skin reveal" style="--s0:#0A0908;--s1:#E8B33A;--s2:#FFE7A8"><div class="sw"><i></i><i></i></div><b>ステージ</b></div>
+      <div class="skin reveal" style="--s0:#0E0607;--s1:#E3263F;--s2:#7A0F1F"><div class="sw"><i></i><i></i></div><b>クリムゾン</b></div>
+      <div class="skin reveal" style="--s0:#050B14;--s1:#00E5FF;--s2:#B48CFF"><div class="sw"><i></i><i></i></div><b>サイバー</b></div>
+      <div class="skin reveal" style="--s0:#0C0C0C;--s1:#FFFFFF;--s2:#777777"><div class="sw"><i></i><i></i></div><b>モノクロ</b></div>
+      <div class="skin reveal" style="--s0:#0B0A16;--s1:#FF3EA5;--s2:#2EF2B8"><div class="sw"><i></i><i></i></div><b>ネオン</b></div>
+      <div class="skin reveal" style="--s0:#FFF5F9;--s1:#E0628F;--s2:#9B6FE0"><div class="sw"><i></i><i></i></div><b>パステル</b></div>
+      <div class="skin reveal" style="--s0:conic-gradient(from 90deg,#FF5C9A,#E8B33A,#3DD6A8,#6E9BFF,#B48BFF,#FF5C9A);--s1:#fff;--s2:#1C1A2B"><div class="sw"><i></i><i></i></div><b>推し色</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section id="start" style="background:var(--surface)">
+  <div class="wrap center">
+    <span class="eyebrow">Get started</span>
+    <h2 class="ttl">はじめかたは、3ステップ</h2>
+    <p class="lead">インストールは不要。ブラウザで開くだけで使えます。</p>
+    <ol class="steps" style="text-align:left">
+      <li class="reveal"><b>手帳のリンクを開く</b><p>配布されたリンクをスマホかパソコンのブラウザで開きます。</p></li>
+      <li class="reveal"><b>claude.ai にサインイン</b><p>サインインすると、あなた専用の手帳が用意されます。ほかの人からは見えません。</p></li>
+      <li class="reveal"><b>「＋ 公演を追加」</b><p>告知文を貼るか、ひとこと入力するだけ。あとは手帳がお知らせしてくれます。</p></li>
+    </ol>
+    <p style="margin-top:36px"><a class="btn js-app" href="#start">🎫 手帳をひらく</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="ttl">よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details><summary>料金はかかりますか？</summary><p>手帳そのものは無料で使えます。開くには claude.ai のアカウント（無料で作れます）が必要です。</p></details>
+      <details><summary>自分のデータはほかの人に見られませんか？</summary><p>配布版では、開いた人ごとに本人だけが読み書きできる場所にデータが保存されます。同じリンクを使っていても、ほかの人の手帳は見えません。</p></details>
+      <details><summary>スマホとパソコンで同じデータを使えますか？</summary><p>はい。同じ claude.ai アカウントでサインインすれば、どの端末からでも同じ手帳が開きます。テーマ設定も共有されます。</p></details>
+      <details><summary>AIはチケットサイトを勝手に見に行きますか？</summary><p>いいえ。AIはネットを見に行かず、あなたが貼り付けた文章や選んだスクショだけから読み取ります。入力されるのは空いている欄だけで、反映する前に確認できます。</p></details>
+      <details><summary>通知は届きますか？</summary><p>手帳を開くと「次にやること」に締切の近い順で表示されます。スマホに通知を出したいときは、Googleカレンダーへ追加して、カレンダー側で通知の時間を設定してください。</p></details>
+      <details><summary>スマホのホーム画面に置けますか？</summary><p>Chromeで手帳を開き、メニューの「ホーム画面に追加」からアイコンを置けます。設定で「開いたときの画面」をカレンダーにしておくと、すぐ予定を確認できます。</p></details>
+      <details><summary>写真が選べないときは？</summary><p>Claudeのアプリ内では写真を選べないことがあります。そのときはChromeなどのブラウザで claude.ai を開いてください。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <span class="tk" aria-hidden="true">LIVE TICKET BOOK</span>
+  <div class="wrap" style="position:relative">
+    <h2>もう、締切で泣かない。</h2>
+    <p>次のライブの準備を、今日からこの手帳で。</p>
+    <a class="btn js-app" href="#start">🎫 ライブチケット手帳をひらく</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ライブチケット手帳 ／ LIVE TICKET BOOK</span>
+    <span>※ 画面内のアーティスト名・公演名・金額はイメージです。</span>
+  </div>
+</footer>
+
+<script>
+/* ★ 配布版の手帳URLをここに入れてください（例：'https://claude.ai/...'） */
+const APP_URL = '';
+
+if (APP_URL) {
+  document.querySelectorAll('.js-app').forEach(a => {
+    a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener';
+  });
+}
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: .15 }) : null;
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 80 + 'ms';
+  io ? io.observe(el) : el.classList.add('in');
+});
+</script>
+</body>
+</html>
